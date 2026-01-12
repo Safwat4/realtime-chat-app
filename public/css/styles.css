@@ -1,0 +1,126 @@
+/* ===== Navbar (لو موجودة) ===== */
+/* ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    overflow: hidden;
+    background-color: #333;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+li {
+    float: left;
+    border-right: 1px solid #bbb;
+}
+
+li:last-child {
+    border-right: none;
+}
+
+li a {
+    display: block;
+    color: white;
+    padding: 14px 16px;
+    text-align: center;
+    text-decoration: none;
+} */
+
+/* ===== Main Container ===== */
+.container {
+    margin-top: 80px;
+    padding: 20px;
+    max-width: 900px;
+}
+
+/* ===== Chat Bot Header ===== */
+.media {
+    background-color: whitesmoke;
+    border: 1px solid #ddd;
+    height: 100px;
+    display: flex;
+    align-items: center;
+}
+
+.media img {
+    margin: 10px;
+    width: 64px;
+    height: 64px;
+}
+
+.media-body {
+    padding: 10px;
+}
+
+.media h5 {
+    margin: 0;
+}
+
+.media span {
+    font-size: 14px;
+    color: rgb(32, 199, 32);
+}
+
+/* ===== Chat Box ===== */
+.chat-box {
+    height: 400px;
+    width: 800px;
+    margin: 15px auto 0;
+    padding: 10px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+}
+
+/* ===== Messages ===== */
+.message {
+    background-color: #e1e1e1;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    max-width: 70%;
+    font-size: 15px;
+}
+
+/* User message (right side) */
+.message.user {
+    background-color: #007bff;
+    color: white;
+    margin-left: auto;
+}
+
+/* Bot message (left side) */
+.message.bot {
+    background-color: #e1e1e1;
+    color: black;
+    margin-right: auto;
+}
+
+/* ===== Input Area ===== */
+.input-group.chat-input {
+    width: 800px;
+    margin: 10px auto 20px;
+}
+
+/* // Alternative styles for messages */
+.message {
+    padding: 8px 12px;
+    margin: 6px;
+    border-radius: 8px;
+    max-width: 70%;
+}
+
+.message.user {
+    background-color: #DCF8C6;
+    margin-left: auto;
+    text-align: right;
+}
+
+.message.bot {
+    background-color: #fff;
+    margin-right: auto;
+    text-align: left;
+}
+

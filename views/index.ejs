@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html>
+
+<head>
+    <title>Chat Room</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+<div class="container">
+    <h1 class="text-center">Welcome to the Chat Room</h1>
+    <p class="text-center">This is a simple chat room application.</p>
+
+    <div id="chatContainer" class="chat-box border overflow-auto"></div>
+
+    <div class="input-group chat-input">
+        <input id="textbox" type="text" class="form-control" />
+
+        <div class="input-group-append">
+            <button id="sendBtn" type="button" class="btn btn-primary">Send</button>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Include Socket.io client script -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/chat.js"></script>
+</body>
+
+</html>
