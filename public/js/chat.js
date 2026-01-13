@@ -46,7 +46,8 @@ function loginToSocket(username) {
         
         messageDiv.innerHTML = `
             <div style="padding: 10px;">
-                <div style="font-size: 15px;font-weight: bold; margin-bottom: 5px;">${senderName}</div>
+                <div style="font-size: 15
+                px;font-weight: bold; margin-bottom: 5px;">${senderName}</div>
                 <div style="font-size: 18px; font-weight: bold;">${data.text}</div>
                 <div style="font-size: 15px; opacity: 0.7; margin-top: 5px;">
                     ${new Date(data.timestamp).toLocaleTimeString()}
