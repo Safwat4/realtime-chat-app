@@ -24,22 +24,19 @@ app.get('/', (req, res) => {
 
 // Handle Socket.io connections
 io.on('connection', (socket) => {
-    console.log('A user connected:', socket.id);
-
-    // Handle chat message event
-    socket.on('chat message', (msg) => {
-        const messageData = {
-            sender: socket.id,
-            text: msg,
-            timestamp: new Date().toISOString()
-        };
-        console.log('Message received:', messageData);
-        io.emit('chat message', messageData); // Broadcast message to all clients
+    let username = '';
+    
+    socket.on('set username', (name) => {
+        username = name;
     });
-
-    // Handle disconnection
-    socket.on('disconnect', () => {
-        console.log('User disconnected:', socket.id);
+    
+    socket.on('chat message', (data) => {
+        io.emit('chat message', {
+            text: data.text,
+            username: data.username,
+            sender: socket.id,
+            timestamp: Date.now()
+        });
     });
 });
 

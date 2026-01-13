@@ -5,21 +5,46 @@
 
 <head>
     <title>Chat Room</title>
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/css/styles.css">
 </head>
 
 <body>
 <div class="container">
-    <h1 class="text-center">Welcome to the Chat Room</h1>
-    <p class="text-center">This is a simple chat room application.</p>
+    <div id="loginContainer">
+        <h1 class="text-center">Chat Room Login</h1>
+        <form id="loginForm">
+            <div style="max-width: 300px; margin: 20px auto;">
+                <input 
+                    id="username" 
+                    type="text" 
+                    placeholder="Enter your username" 
+                    class="form-control" 
+                    required 
+                    style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px;"
+                />
+                <button 
+                    type="submit" 
+                    class="btn btn-primary" 
+                    style="width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;"
+                >
+                    Login
+                </button>
+            </div>
+        </form>
+    </div>
 
-    <div id="chatContainer" class="chat-box border overflow-auto"></div>
+    <div id="chatSection" style="display: none;">
+        <h1 class="text-center">Welcome to the Chat Room</h1>
+        <p class="text-center">This is a simple chat room application.</p>
 
-    <div class="input-group chat-input">
-        <input id="textbox" type="text" class="form-control" />
+        <div id="chatContainer" class="chat-box border overflow-auto"></div>
 
-        <div class="input-group-append">
-            <button id="sendBtn" type="button" class="btn btn-primary">Send</button>
+        <div class="input-group chat-input">
+            <input id="textbox" type="text" class="form-control" />
+
+            <div class="input-group-append">
+                <button id="sendBtn" type="button" class="btn btn-primary">Send</button>
+            </div>
         </div>
     </div>
 </div>

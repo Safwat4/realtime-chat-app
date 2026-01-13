@@ -28,40 +28,37 @@ li a {
     text-decoration: none;
 } */
 
+
+
 /* ===== Main Container ===== */
 .container {
-    margin-top: 80px;
+    margin-top: 60px;
     padding: 20px;
     max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+           /* center  */
+ 
 }
-
-/* ===== Chat Bot Header ===== */
-.media {
-    background-color: whitesmoke;
-    border: 1px solid #ddd;
-    height: 100px;
-    display: flex;
-    align-items: center;
+.container h1 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #000000;
+    font-size: 36px;
+    font-weight: bold;
 }
-
-.media img {
-    margin: 10px;
-    width: 64px;
-    height: 64px;
+.container p {
+    text-align: center;
+    color: #555555;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 30px;
 }
 
 .media-body {
     padding: 10px;
 }
 
-.media h5 {
-    margin: 0;
-}
-
-.media span {
-    font-size: 14px;
-    color: rgb(32, 199, 32);
-}
 
 /* ===== Chat Box ===== */
 .chat-box {
@@ -70,9 +67,10 @@ li a {
     margin: 15px auto 0;
     padding: 10px;
     overflow-y: auto;
-    background-color: #f9f9f9;
+    background-color: #c3e5e8;
     border-radius: 6px;
 }
+
 
 /* ===== Messages ===== */
 .message {
@@ -102,10 +100,30 @@ li a {
 .input-group.chat-input {
     width: 800px;
     margin: 10px auto 20px;
+    background-color: aliceblue;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+.input-group.chat-input input {
+    flex: 1;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    font-size: 16px;
+}
+.input-group.chat-input button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
 }
 
 /* // Alternative styles for messages */
-.message {
+/* .message {
     padding: 8px 12px;
     margin: 6px;
     border-radius: 8px;
@@ -122,5 +140,5 @@ li a {
     background-color: #fff;
     margin-right: auto;
     text-align: left;
-}
+} */
 
