@@ -16,6 +16,7 @@ if (loginForm) {
 
 function joinRoom(roomId) {
     currentRoom = roomId;
+    currentUsername = sessionStorage.getItem('username') || '';
     socket = io(`/${roomId}`);
     
     socket.on('connect', () => {
@@ -48,6 +49,13 @@ function updatePlayerCount(count) {
     }
 }
 
+function scrollDown() {
+    const chatContainer = document.getElementById('chatContainer');
+    if (chatContainer) {
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+}
+
 function displayMessage(data) {
     const messageDiv = document.createElement('div');
     const isCurrentUser = data.username === currentUsername;
@@ -57,15 +65,7 @@ function displayMessage(data) {
         'message',
         isCurrentUser ? 'user' : 'other'
     );
-    
-    if (isCurrentUser) {
-        messageDiv.style.textAlign = 'right';
-        messageDiv.style.backgroundColor = '#56b60c';
-    } else {
-        messageDiv.style.textAlign = 'left';
-        messageDiv.style.backgroundColor = '#547ddd';
-    }
-    
+        
     messageDiv.innerHTML = `
         <div style="padding: 10px;">
             <div style="font-size: 15px;font-weight: bold; margin-bottom: 5px;">${senderName}</div>
@@ -76,7 +76,7 @@ function displayMessage(data) {
         </div>
     `;
     chatContainer.appendChild(messageDiv);
-    chatContainer.scrollTop = chatContainer.scrollHeight;
+    scrollDown();
 }
 
 function leaveRoom() {

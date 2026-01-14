@@ -178,12 +178,12 @@ body {
 
 .message.user {
     align-self: flex-end;
-    background-color: #56b60c;
+    background-color: #0e2260;
 }
 
 .message.other {
     align-self: flex-start;
-    background-color: #547ddd;
+    background-color: #59595a;
 }
 
 .chat-input-wrapper {

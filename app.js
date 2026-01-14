@@ -35,7 +35,10 @@ const rooms = [
 const roomPlayers = {
     'room1': 0,
     'room2': 0,
-    'room3': 0
+    'room3': 0,
+    'room4': 0,
+    'room5': 0
+
 };
 
 app.get('/lobby', (req, res) => {
@@ -64,17 +67,18 @@ app.get('/room/:roomId', (req, res) => {
 // Render individual room pages
 for (let r of rooms) {
     const chatRoom = io.of(`/${r.id}`);
-    
+
     chatRoom.on('connection', (socket) => {
         let username = '';
         roomPlayers[r.id]++;
         console.log(`User connected to ${r.name}. Total players: ${roomPlayers[r.id]}`);
-        
+
         // Broadcast updated player count to all clients in the room
         chatRoom.emit('player count', roomPlayers[r.id]);
 
         socket.on('set username', (name) => {
             username = name;
+            socket.data.username = name;
 
             chatRoom.emit('chat message', {
                 text: `${username} has joined the chat.`,
@@ -94,10 +98,21 @@ for (let r of rooms) {
         });
 
         socket.on('disconnect', () => {
-            roomPlayers[r.id]--;
+            roomPlayers[r.id] = Math.max(0, roomPlayers[r.id] - 1);
+
             console.log(`User disconnected from ${r.name}. Total players: ${roomPlayers[r.id]}`);
+
             chatRoom.emit('player count', roomPlayers[r.id]);
+
+            if (socket.data.username) {
+                chatRoom.emit('chat message', {
+                    text: `${socket.data.username} has left the chat.`,
+                    username: 'System',
+                    timestamp: Date.now()
+                });
+            }
         });
+
     });
 }
 
@@ -107,10 +122,3 @@ const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });
-
-
-
-// Note: Make sure to create a "views" directory with an "index.ejs" file
-// and a "public" directory for static assets like CSS and client-side JS.
-// The "index.ejs" file should contain the HTML structure for the chat room.
-// The "public/js/chat.js" file should contain the client-side Socket.io logic.
