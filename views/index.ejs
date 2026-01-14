@@ -40,11 +40,17 @@
         <div id="chatContainer" class="chat-box border overflow-auto"></div>
 
         <div class="input-group chat-input">
-            <input id="textbox" type="text" class="form-control" />
+            <input id="textbox" type="text" class="form-control" placeholder="Type your message..." />
 
             <div class="input-group-append">
                 <button id="sendBtn" type="button" class="btn btn-primary">Send</button>
             </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button onclick="leaveRoom()" class="btn btn-secondary" style="padding: 10px 20px; background-color: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Leave Room & Go to Lobby
+            </button>
         </div>
     </div>
 </div>

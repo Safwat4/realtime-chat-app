@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat Room Lobby</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .lobby-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .room-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        .room-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .room-list button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .room-list button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<!-- Lobby View -->
+<div class="lobby-container">
+  <h1>Chat Room Lobby</h1>
+  <p id="usernameDisplay" style="text-align: center; font-size: 16px; margin-bottom: 20px;"></p>
+  
+  <div class="room-list">
+    <h2>Available Rooms</h2>
+    <ul>
+      <!-- Room items will be dynamically added here -->
+        <% rooms.forEach(function(room) { %>
+            <li>
+            <span><strong><%= room.name %></strong> (<%= room.players %> <%= room.players === 1 ? 'player' : 'players' %>)</span>
+            <button onclick="joinRoom('<%= room.id %>')">Join</button>
+            </li>
+        <% }); %>
+        
+    </ul>
+  </div>
+  
+  <div style="text-align: center; margin-top: 30px;">
+    <button onclick="logout()" class="btn btn-secondary" style="padding: 10px 20px; background-color: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer;">
+      Logout
+    </button>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  function initLobby() {
+    const username = sessionStorage.getItem('username');
+    if (!username) {
+      window.location.href = '/';
+      return;
+    }
+    document.getElementById('usernameDisplay').textContent = 'Logged in as: ' + username;
+  }
+
+  function joinRoom(roomId) {
+    sessionStorage.setItem('roomId', roomId);
+    window.location.href = '/room/' + roomId;
+  }
+
+  function logout() {
+    sessionStorage.clear();
+    window.location.href = '/';
+  }
+
+  // Initialize lobby on page load
+  window.addEventListener('load', initLobby);
+</script>
+</body>
+</html>

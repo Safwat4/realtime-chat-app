@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= room.name %> - Chat</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="chat-header">
+    <h1><%= room.name %></h1>
+    <p id="playerCount" style="margin: 10px 0 0 0; font-size: 14px;">Players in room: <%= room.players %></p>
+</div>
+
+<div class="chat-wrapper">
+    <div id="chatContainer"></div>
+    <div class="chat-input-wrapper">
+        <input id="textbox" type="text" placeholder="Type your message..." />
+        <button id="sendBtn">Send</button>
+    </div>
+    <button class="back-btn" onclick="leaveRoom()">Leave Room</button>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    let socket;
+    let currentUsername = '';
+    const roomId = '<%= room.id %>';
+    const chatContainer = document.getElementById('chatContainer');
+    const textbox = document.getElementById('textbox');
+    const sendBtn = document.getElementById('sendBtn');
+
+    // Initialize on load
+    window.addEventListener('load', () => {
+        const username = sessionStorage.getItem('username');
+        if (!username) {
+            window.location.href = '/';
+            return;
+        }
+        currentUsername = username;
+        joinRoom();
+    });
+
+    function joinRoom() {
+        socket = io(`/${roomId}`);
+        
+        socket.on('connect', () => {
+            console.log('Connected to room:', roomId);
+            socket.emit('set username', currentUsername);
+        });
+        
+        socket.on('chat message', (data) => {
+            displayMessage(data);
+        });
+        
+        socket.on('player count', (count) => {
+            const playerCountElement = document.getElementById('playerCount');
+            if (playerCountElement) {
+                playerCountElement.textContent = `Players in room: ${count}`;
+            }
+        });
+        
+        socket.on('disconnect', () => {
+            console.log('Disconnected from room:', roomId);
+        });
+    }
+
+    function displayMessage(data) {
+        const messageDiv = document.createElement('div');
+        const isCurrentUser = data.username === currentUsername;
+        
+        messageDiv.classList.add('message');
+        messageDiv.classList.add(isCurrentUser ? 'user' : 'other');
+        
+        const senderName = isCurrentUser ? 'You' : data.username;
+        messageDiv.innerHTML = `
+            <div style="font-weight: bold; margin-bottom: 3px;">${senderName}</div>
+            <div>${data.text}</div>
+            <div style="font-size: 12px; opacity: 0.8; margin-top: 3px;">
+                ${new Date(data.timestamp).toLocaleTimeString()}
+            </div>
+        `;
+        chatContainer.appendChild(messageDiv);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function leaveRoom() {
+        if (socket) {
+            socket.disconnect();
+        }
+        window.location.href = '/lobby';
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    textbox.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+
+    function sendMessage() {
+        if (!socket) {
+            alert('Not connected to room');
+            return;
+        }
+        
+        const message = textbox.value.trim();
+        if (!message) return;
+        
+        socket.emit('chat message', {
+            text: message,
+            username: currentUsername
+        });
+        textbox.value = '';
+    }
+</script>
+</body>
+</html>
