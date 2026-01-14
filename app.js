@@ -24,10 +24,16 @@ app.get('/', (req, res) => {
 
 // Handle Socket.io connections
 io.on('connection', (socket) => {
-    let username = '';
-    
+    let username = '';   
     socket.on('set username', (name) => {
         username = name;
+
+        socket.broadcast.emit('chat message', {
+            text: `${username} has joined the chat.`,
+            username: 'System',
+            sender: socket.id,
+            timestamp: Date.now()
+        });
     });
     
     socket.on('chat message', (data) => {

@@ -3,7 +3,7 @@ const textbox = document.getElementById('textbox');
 const sendBtn = document.getElementById('sendBtn');
 const loginForm = document.getElementById('loginForm');
 let socket;
-let currentUsername = '';
+let currentUsername = {};
 
 if (loginForm) {
     loginForm.addEventListener('submit', (e) => {
@@ -30,10 +30,10 @@ function loginToSocket(username) {
         const messageDiv = document.createElement('div');
         const isCurrentUser = data.sender === socket.id;
         const senderName = isCurrentUser ? 'You' : (data.username || `User ${data.sender.substring(0, 5)}`);
-        
+
         messageDiv.classList.add(
             'message',
-            isCurrentUser ? 'user' : 'bot'
+            isCurrentUser ? 'user' : 'other'
         );
         
         if (isCurrentUser) {
