@@ -2,6 +2,9 @@ const loginForm = document.getElementById('loginForm');
 let socket;
 let currentUsername = '';
 let currentRoom = '';
+const chatContainer = document.getElementById('chatContainer');
+const textbox = document.getElementById('textbox');
+const sendBtn = document.getElementById('sendBtn');
 
 if (loginForm) {
     loginForm.addEventListener('submit', (e) => {
@@ -12,6 +15,22 @@ if (loginForm) {
             window.location.href = '/lobby';
         }
     });
+}
+
+// Initialize for room page
+function initializeRoom() {
+    const roomId = document.body.getAttribute('data-room-id');
+    if (!roomId) return; // Not on room page
+    
+    const username = sessionStorage.getItem('username');
+    if (!username) {
+        window.location.href = '/';
+        return;
+    }
+    
+    currentUsername = username;
+    currentRoom = roomId;
+    joinRoom(roomId);
 }
 
 function joinRoom(roomId) {
@@ -35,11 +54,6 @@ function joinRoom(roomId) {
     socket.on('disconnect', () => {
         console.log('Disconnected from room:', roomId);
     });
-    
-    // Show chat section and hide lobby
-    document.getElementById('chatContainer').innerHTML = '';
-    document.getElementById('chatSection').style.display = 'block';
-    document.getElementById('lobbyContainer').style.display = 'none';
 }
 
 function updatePlayerCount(count) {
@@ -111,3 +125,6 @@ function sendMessage() {
     });
     textbox.value = '';
 }
+
+// Initialize room when page loads
+window.addEventListener('load', initializeRoom);
