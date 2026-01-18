@@ -3,36 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chat Room Login</title>
+    <title>Chat Room - Welcome</title>
     <link rel="stylesheet" href="/css/styles.css">
-
+    <style>
+        .welcome-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .welcome-content {
+            text-align: center;
+            color: white;
+        }
+        .welcome-content h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .welcome-content p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .welcome-btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .register-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .register-btn:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .login-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+        .login-btn:hover {
+            background-color: #0b7dda;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+    </style>
 </head>
 <body>
-    <div class="login-container">
-        <h1>💬 Chat Room</h1>
-        <p class="welcome-text">Enter your username to get started</p>
-        
-        <form id="loginForm">
-            <div class="form-group">
-                <input 
-                    id="username" 
-                    type="text" 
-                    placeholder="Enter your username" 
-                    required 
-                    maxlength="20"
-                    autocomplete="off"
-                />
+    <div class="welcome-container">
+        <div class="welcome-content">
+            <h1>💬 Welcome to Chat Room</h1>
+            <p>Connect and chat with people in real-time</p>
+            <div class="button-group">
+                <a href="/register" class="welcome-btn register-btn">Register</a>
+                <a href="/login" class="welcome-btn login-btn">Login</a>
             </div>
-            <button type="submit">Join Chat</button>
-        </form>
+        </div>
     </div>
 
-    <script src="/js/chat.js"></script>
     <script>
         // Check if user is already logged in
         window.addEventListener('load', () => {
-            const username = sessionStorage.getItem('username');
-            if (username) {
+            const token = localStorage.getItem('token');
+            if (token) {
                 window.location.href = '/lobby';
             }
         });

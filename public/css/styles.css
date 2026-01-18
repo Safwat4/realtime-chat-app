@@ -36,18 +36,26 @@ body {
     margin-bottom: 20px;
 }
 
-.login-container input[type="text"] {
+/* ===== Input Field Styling ===== */
+.login-container input[type="text"],
+.login-container input[type="email"],
+.login-container input[type="password"] {
     width: 100%;
     padding: 15px;
     border: 2px solid #ddd;
     border-radius: 8px;
     font-size: 1em;
-    transition: border-color 0.3s ease;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.login-container input[type="text"]:focus {
+/* Input focus state - provides visual feedback when user clicks on input */
+.login-container input[type="text"]:focus,
+.login-container input[type="email"]:focus,
+.login-container input[type="password"]:focus {
     outline: none;
     border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 .login-container button[type="submit"] {
@@ -60,11 +68,13 @@ body {
     font-size: 1.1em;
     font-weight: bold;
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: all 0.3s ease;
+    margin-top: 10px;
 }
 
 .login-container button[type="submit"]:hover {
     transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
 }
 
 .login-container button[type="submit"]:active {
@@ -75,6 +85,31 @@ body {
     text-align: center;
     color: #666;
     margin-bottom: 20px;
+    font-size: 0.95em;
+}
+
+/**
+ * Signup/Login Link Styling
+ * Links that redirect between login and register pages
+ */
+.signup-link {
+    text-align: center;
+    color: #666;
+    margin-top: 20px;
+    font-size: 0.95em;
+}
+
+.signup-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.signup-link a:hover {
+    color: #764ba2;
+    text-decoration: underline;
 }
 
 /* ===== Chat Header ===== */
@@ -95,6 +130,7 @@ body {
     color: white;
 }
 
+/* Display current player count in room */
 #playerCount {
     color: rgba(255, 255, 255, 0.9);
     font-size: 0.95em;
@@ -174,6 +210,7 @@ body {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
+/* Animation for new messages - slides up with fade in effect */
 @keyframes slideIn {
     from {
         opacity: 0;
@@ -185,7 +222,7 @@ body {
     }
 }
 
-/* User message (right side) */
+/* User message styling - displayed on right side with gradient background */
 .message.user {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
@@ -195,7 +232,7 @@ body {
     font-weight: 500;
 }
 
-/* Other/Bot message (left side) */
+/* Other users' messages - displayed on left side with darker background */
 .message.other,
 .message.bot {
     background-color: #696969;
@@ -207,7 +244,7 @@ body {
     font-weight: 500;
 }
 
-/* System message */
+/* System messages - notifications like user join/leave - centered with yellow background */
 .message.system {
     background-color: #fff3cd;
     color: #856404;
@@ -232,6 +269,7 @@ body {
     border-top: 1px solid #ddd;
 }
 
+/* Input field styling for message text */
 .chat-input-wrapper input,
 #textbox {
     flex: 1;
@@ -243,6 +281,7 @@ body {
     background-color: white;
 }
 
+/* Input focus state - highlights border and adds subtle shadow */
 .chat-input-wrapper input:focus,
 #textbox:focus {
     outline: none;
@@ -250,6 +289,7 @@ body {
     box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
+/* Send button styling */
 .chat-input-wrapper button,
 #sendBtn {
     padding: 14px 30px;
@@ -328,6 +368,7 @@ body {
     list-style: none;
 }
 
+/* Individual room item - shows room name and player count */
 .room-list li {
     background: #f8f9fa;
     padding: 15px 20px;
@@ -352,6 +393,7 @@ body {
     font-weight: 500;
 }
 
+/* Join room button */
 .room-list li button {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
