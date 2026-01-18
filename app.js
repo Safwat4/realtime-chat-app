@@ -215,9 +215,9 @@ for (let r of rooms) {
 
 /**
  * Start the HTTP server and listen on configured PORT
- * Default port is 3000 if PORT environment variable is not set
+ * Default port is 4000 if PORT environment variable is not set
  */
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 4000;
 server.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });
