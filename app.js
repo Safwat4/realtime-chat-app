@@ -20,7 +20,7 @@ const app = express();
 app.use(bodyParser.json());
 
 // MongoDB connection URI from environment variables
-const uri = process.env.MONGO_URI;
+const uri = process.env.MONGO_URI || process.env.LOCAL_DB_URI;
 
 /**
  * Connects to MongoDB database
